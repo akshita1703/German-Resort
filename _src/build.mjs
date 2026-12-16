@@ -199,7 +199,7 @@ const globals = `<a class="fab-whatsapp" data-link="wa" href="#" aria-label="Cha
 	</nav>
 	<div class="modal" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
 		<div class="modal-box">
-			<div class="modal-side"><img src="assets/images/wedding-stage.jpg" alt="" loading="lazy"><h3>Celebrate, stay &amp; unwind</h3><p>Our team replies within one working day. Prefer to talk? Call or WhatsApp us.</p></div>
+			<div class="modal-side"><img src="assets/images/renders/banquet-building-night.jpg" alt="" loading="lazy"><h3>Celebrate, stay &amp; unwind</h3><p>Our team replies within one working day. Prefer to talk? Call or WhatsApp us.</p></div>
 			<div class="modal-main">
 				<button class="modal-close" type="button" aria-label="Close enquiry form">${icon('close')}</button>
 				<p class="eyebrow">Quick enquiry</p>
@@ -242,7 +242,7 @@ function pageHero(h, crumb) {
 
 function layout(page, body) {
 	const url = `${DOMAIN}/${page.file === 'index.html' ? '' : page.file}`;
-	const ogImg = `${DOMAIN}/assets/images/${page.ogImage || page.hero?.img || 'villa-modern.jpg'}`;
+	const ogImg = `${DOMAIN}/assets/images/${page.ogImage || page.hero?.img || 'ai/main-building-driveway.jpg'}`;
 	const schema = page.schema ? `\n\t<script type="application/ld+json">${JSON.stringify(page.schema)}</script>` : '';
 	return `<!doctype html>
 <html lang="en" class="no-js">

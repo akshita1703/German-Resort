@@ -1,8 +1,16 @@
-# Placeholder image credits
+# Image sources
 
-All images are temporary placeholders until the client supplies renders and photos.
+## Folders
 
-- Unsplash images (Unsplash License): villa-*, pool-*, banquet-hall, wedding-stage, lobby, lawn-*, mandap-garden, reception-table, indian-bride, wedding-ritual, temple, nightclub, dj, party, room-*, bathroom, fine-dining, restaurant-interior, indian-curry, biryani, samosa, indian-thali, paneer-tikka, spa, gym, conference, celebration-toast, construction-*, rings, bali-temple
+- renders/: client-supplied 3D renders. Room and small-banquet views were extracted from the architect PDFs in assets/originals/client-renders/ (banquet images carry "The Design Nest" watermark). Building exteriors are the client's WhatsApp renders (December 2026).
+- ai/: AI-generated concept images of the resort (December 2026). Label them "Concept" wherever they appear.
+- construction/: the client's own on-site photos (October 2026), enhanced with _src/enhance-photos.mjs from assets/originals/site-photos/.
+- destinations/: Wikimedia Commons photos of places around Ranchi (credited below and on destinations.html).
+- stock/: placeholder mood photos for things the resort has no photos of yet (weddings, food, spa, gym, night club, jacuzzi, water slide, temple). Replace them with real photos before launch.
+
+## Stock placeholders
+
+- Unsplash images (Unsplash License): indian-bride, wedding-ritual, temple, rings, nightclub, dj, celebration, celebration-toast, spa, gym, restaurant-interior, indian-thali, paneer-tikka, samosa
 - water-slide.jpg: "Water slide and pool" by Brandt Luke Zorn, CC BY-SA 2.0, Wikimedia Commons
 - mehendi.jpg: "Bridal Mehndi" by Iramuthusamy, CC BY-SA 3.0, Wikimedia Commons
 - haldi.jpg: "Pithi (Haldi Ceremony)" by Sarvika22, CC BY-SA 4.0, Wikimedia Commons
@@ -25,6 +33,3 @@ If any CC BY-SA image stays in the live site, credit it on the page or replace i
 - destinations/netarhat.jpg: "Sunset in netarhatt, jharkhand.jpg" by Ujjawalagrawal2, CC BY-SA 4.0
 - destinations/betla.jpg: "Forest in Betla National Park 2025.jpg" by Dev0745, CC BY 4.0
 
-## Real site photos
-
-- site/*: client's own on-site photos (October 2026), enhanced with _src/enhance-photos.mjs

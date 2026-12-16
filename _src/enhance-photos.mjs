@@ -8,8 +8,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = join(root, 'assets/German Rosort images/Pictures');
-const OUT = join(root, 'assets/images/site');
+const SRC = join(root, 'assets/originals/site-photos');
+const OUT = join(root, 'assets/images/construction');
 mkdirSync(OUT, { recursive: true });
 
 // style: day = mild polish, backlit = shadow recovery, interior = brighten + neutralise
