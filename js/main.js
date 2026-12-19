@@ -194,6 +194,119 @@ $$('[data-slider]').forEach((slider) => {
 	update();
 });
 
+/* ---------- Amenities carousel: auto-advancing and endless ---------- */
+$$('[data-carousel]').forEach((box) => {
+	const track = $('.carousel-track', box);
+	const dotsBox = $('.carousel-dots', box);
+	const pauseBtn = $('[data-pause]', box);
+	const cards = [...track.children];
+	const count = cards.length;
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const DELAY = 4500;
+	const GLIDE = 1100;
+
+	// A copy of the set on each side lets it run on in both directions without rewinding.
+	const copy = () => cards.map((card) => {
+		const c = card.cloneNode(true);
+		c.setAttribute('aria-hidden', 'true');
+		c.tabIndex = -1;
+		return c;
+	});
+	track.prepend(...copy());
+	track.append(...copy());
+	box.classList.add('looping');
+	const all = [...track.children];
+
+	const dots = cards.map((card, i) => {
+		const b = document.createElement('button');
+		b.type = 'button';
+		b.setAttribute('aria-label', `Show ${$('strong', card).textContent}`);
+		b.addEventListener('click', () => { goTo(count + i); });
+		dotsBox.append(b);
+		return b;
+	});
+
+	const gutter = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+	let pad = 0;
+	const leftOf = (i) => all[i].offsetLeft - all[0].offsetLeft - pad;
+	const measure = () => { pad = Math.max(16, ($('.carousel-foot', box).getBoundingClientRect().left - track.getBoundingClientRect().left) || gutter()); track.style.scrollPaddingLeft = `${pad}px`; };
+	const nearest = () => {
+		let best = 0;
+		for (let i = 1; i < all.length; i++) if (Math.abs(leftOf(i) - track.scrollLeft) < Math.abs(leftOf(best) - track.scrollLeft)) best = i;
+		return best;
+	};
+	let index = count;
+	let frame = 0;
+	let idle;
+	const setDot = () => dots.forEach((d, i) => { d.classList.toggle('active', i === index % count); if (i === index % count) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+	// Move to the same card in the middle set. The pictures are identical, so nothing appears to change.
+	const recentre = () => {
+		const middle = count + (index % count);
+		if (middle !== index) { track.scrollLeft += leftOf(middle) - leftOf(index); index = middle; }
+	};
+	const stop = () => { if (!frame) return; cancelAnimationFrame(frame); frame = 0; track.style.scrollSnapType = ''; };
+	function goTo(target) {
+		stop();
+		index = target;
+		setDot();
+		if (reduce) { track.scrollLeft = leftOf(index); recentre(); return; }
+		const from = track.scrollLeft;
+		const distance = leftOf(index) - from;
+		const start = performance.now();
+		track.style.scrollSnapType = 'none';
+		const tick = (now) => {
+			const p = Math.min(Math.max((now - start) / GLIDE, 0), 1);
+			track.scrollLeft = from + distance * (p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
+			if (p < 1) { frame = requestAnimationFrame(tick); return; }
+			frame = 0;
+			recentre();
+			track.style.scrollSnapType = '';
+		};
+		frame = requestAnimationFrame(tick);
+	}
+	const step = (d) => { if (frame) { stop(); track.scrollLeft = leftOf(index); } recentre(); goTo(index + d); };
+
+	// Autoplay waits while the visitor is pointing at, touching or tabbing through the cards.
+	const hold = { hover: false, touch: false, focus: false, away: true, paused: reduce };
+	let timer;
+	const schedule = () => {
+		clearTimeout(timer);
+		if (Object.values(hold).some(Boolean) || document.hidden) return;
+		timer = setTimeout(() => { step(1); schedule(); }, DELAY);
+	};
+	const set = (key, value) => { hold[key] = value; schedule(); };
+	box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set('hover', true); });
+	box.addEventListener('pointerleave', () => set('hover', false));
+	box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) set('focus', true); });
+	box.addEventListener('focusout', () => set('focus', false));
+	track.addEventListener('touchstart', () => { stop(); set('touch', true); }, { passive: true });
+	['touchend', 'touchcancel'].forEach((t) => track.addEventListener(t, () => set('touch', false), { passive: true }));
+	track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { stop(); schedule(); } }, { passive: true });
+	document.addEventListener('visibilitychange', schedule);
+	new IntersectionObserver(([e]) => set('away', !e.isIntersecting), { threshold: 0.3 }).observe(track);
+
+	// After a swipe or trackpad scroll settles, pick up from wherever the visitor left it.
+	track.addEventListener('scroll', () => {
+		if (frame) return;
+		clearTimeout(idle);
+		idle = setTimeout(() => { if (frame || hold.touch) return; index = nearest(); setDot(); recentre(); }, 160);
+	}, { passive: true });
+
+	$('[data-prev]', box).addEventListener('click', () => { step(-1); schedule(); });
+	$('[data-next]', box).addEventListener('click', () => { step(1); schedule(); });
+	const labelPause = () => {
+		pauseBtn.setAttribute('aria-label', hold.paused ? 'Play the slideshow' : 'Pause the slideshow');
+		$('use', pauseBtn).setAttribute('href', hold.paused ? '#i-play' : '#i-pause');
+	};
+	pauseBtn.addEventListener('click', () => { set('paused', !hold.paused); labelPause(); });
+	labelPause();
+
+	const place = () => { stop(); measure(); track.style.scrollSnapType = 'none'; track.scrollLeft = leftOf(index); track.style.scrollSnapType = ''; };
+	window.addEventListener('resize', place);
+	place();
+	setDot();
+});
+
 /* ---------- Room image galleries ---------- */
 $$('[data-room-gallery]').forEach((gallery) => {
 	const images = $$('img', gallery);
@@ -309,22 +422,31 @@ if (faqSearch) {
 	});
 }
 
-/* ---------- Scroll spy for in-page sub navigation ---------- */
-const subnav = $('.subnav');
-if (subnav) {
-	const links = $$('a[href^="#"]', subnav);
+/* ---------- Scroll spy: marks the section on screen in the top bar and the sub navigation ---------- */
+(() => {
+	const here = location.pathname.split('/').pop() || 'index.html';
+	const links = $$('.subnav a, #primary-nav a.nav-link').filter((a) => {
+		const [page, hash] = a.getAttribute('href').split('#');
+		return hash && (!page || page === here) && document.getElementById(hash);
+	});
+	if (!links.length) return;
+	const mark = (id) => links.forEach((l) => {
+		const on = l.hash === `#${id}`;
+		l.classList.toggle('active', on);
+		const strip = l.closest('.subnav .wrap');
+		// Scroll the strip itself, not the page, so a jump in progress is never interrupted.
+		if (on && strip) strip.scrollTo({ left: l.offsetLeft - (strip.clientWidth - l.offsetWidth) / 2, behavior: 'smooth' });
+	});
+	const sections = [...new Set(links.map((l) => l.hash.slice(1)))].map((id) => document.getElementById(id));
+	let current = null;
 	const spy = new IntersectionObserver((entries) => {
 		entries.forEach((entry) => {
-			if (!entry.isIntersecting) return;
-			links.forEach((l) => {
-				const on = l.getAttribute('href') === `#${entry.target.id}`;
-				l.classList.toggle('active', on);
-				if (on) l.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-			});
+			if (entry.isIntersecting) { current = entry.target.id; mark(current); }
+			else if (entry.target.id === current) { current = null; mark(''); }
 		});
-	}, { rootMargin: '-45% 0px -50% 0px' });
-	links.forEach((l) => { const t = document.querySelector(l.getAttribute('href')); if (t) spy.observe(t); });
-}
+	}, { rootMargin: '-45% 0px -54% 0px' });
+	sections.forEach((s) => spy.observe(s));
+})();
 
 /* ---------- Venue map ---------- */
 const venueMap = $('[data-venue-map]');

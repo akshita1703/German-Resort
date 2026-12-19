@@ -26,7 +26,11 @@
 			</div>
 		</section>
 
-		<section class="section">
+		<nav class="subnav jumpbar" aria-label="Jump to a section">
+			<div class="wrap">{{jumplinks}}</div>
+		</nav>
+
+		<section class="section section-intro">
 			<div class="wrap">
 				<div class="intro reveal">
 					<h2>German Resort brings villas with private pools, guest rooms, open lawns and two banquet halls together on one green property in Ranchi.</h2>
@@ -35,32 +39,34 @@
 						<a class="link-arrow" href="about.html">About the resort {{icon:arrow-right}}</a>
 					</div>
 				</div>
-				<div class="doors">
-					<a class="door reveal" href="weddings.html">
-						<span class="door-img"><img src="assets/images/details/hall-evening.jpg" alt="Render of the second banquet hall with arched windows and chandeliers" loading="lazy"></span>
-						<h3>Weddings and events</h3>
-						<p>Two banquets, a lawn, a temple mandap and a Mehendi and Haldi area, with rooms for the family close by.</p>
-						<span class="link-arrow">Explore weddings {{icon:arrow-right}}</span>
-					</a>
-					<a class="door reveal d1" href="stay.html">
-						<span class="door-img"><img src="assets/images/ai/room-bedroom.jpg" alt="Artist's impression of a guest room with warm cove lighting" loading="lazy"></span>
-						<h3>Rooms and villas</h3>
-						<p>Generous guest rooms in the main building, and villas with a pool of their own.</p>
-						<span class="link-arrow">Explore stays {{icon:arrow-right}}</span>
-					</a>
+			</div>
+		</section>
+
+		<section class="section section-rooms" id="rooms">
+			<div class="wrap">
+				<div class="rooms-home">
+					<a class="rooms-main reveal" href="stay.html#rooms"><img src="assets/images/renders/room-bedroom.jpg" alt="Render of a guest room with a king bed and patterned headboard" loading="lazy"></a>
+					<div class="rooms-copy reveal d1">
+						<h2 class="title">Rooms</h2>
+						<p class="subtitle">Calm colours, warm light and space to unpack</p>
+						<p>Guest rooms are in the main building, a short walk from the banquets and the pool. They're planned to be as large as the rooms in any city hotel.</p>
+						<div class="btn-row"><a class="btn" href="stay.html#rooms">View the rooms</a><a class="link-arrow" href="stay.html#compare">Compare with villas {{icon:arrow-right}}</a></div>
+					</div>
+					<img class="rooms-side reveal" src="assets/images/renders/room-wide.jpg" alt="Render of the sitting, work and television area of a room" loading="lazy">
+					<img class="rooms-side reveal d1" src="assets/images/renders/room-bathroom.jpg" alt="Render of the glass shower and backlit mirror" loading="lazy">
 				</div>
 			</div>
 		</section>
 
-		<section class="section dark emblem-mark">
+		<section class="section dark emblem-mark" id="villas">
 			<div class="wrap split">
 				<div class="split-media reveal">
 					<img src="assets/images/details/villa-front.jpg" alt="Artist's impression of a two-storey villa with a balcony and planted entrance" loading="lazy">
 					<img class="inset" src="assets/images/renders/room-bed-view.jpg" alt="Render of a bedroom seen past the glass bathroom" loading="lazy">
 				</div>
 				<div class="split-copy reveal d1">
-					<p class="eyebrow">Private pool villas</p>
-					<h2 class="title">A house of your own, with the pool outside the door</h2>
+					<h2 class="title">Private villas</h2>
+					<p class="subtitle">A house of your own, with the pool outside the door</p>
 					<p>The villas borrow their ease from the island retreats of Phuket and Bali: water within reach, planting on every side, and open space that belongs only to the people you came with.</p>
 					<p>Families can spread out here for a weekend. During a wedding, a villa gives the bride's or groom's side somewhere private to gather, dress and catch their breath between functions.</p>
 					<ul class="check-list">
@@ -76,21 +82,25 @@
 		<section class="section" id="amenities">
 			<div class="wrap">
 				<div class="section-head row reveal">
-					<h2 class="title">What you'll find at the resort</h2>
-					<a class="link-arrow" href="amenities.html">All amenities {{icon:arrow-right}}</a>
+					<div><h2 class="title">Amenities</h2><p class="lead">The pool, the halls, the lawns and the rest of what you'll find on the property.</p></div>
+					<a class="link-arrow" href="amenities.html">See all amenities {{icon:arrow-right}}</a>
 				</div>
 			</div>
-			<div class="slider bleed reveal" data-slider>
-				<div class="slider-track">
-					<a class="amenity-card wide" href="experiences.html#pool"><span class="pic"><img src="assets/images/details/pool-wide.jpg" alt="Artist's impression of the curved swimming pool" loading="lazy"></span><h3>Swimming pool with slides</h3><p>A large free-form pool, with slides for the children and planting all around.</p></a>
-					<a class="amenity-card" href="weddings.html#banquet"><span class="pic"><img src="assets/images/details/banquet-lawn-wide.jpg" alt="Artist's impression of the banquet building across the lawn" loading="lazy" style="--pos:58% 50%"></span><h3>Grand banquet</h3><p>17,500 sq ft under one roof, without a single pillar.</p></a>
-					<a class="amenity-card" href="weddings.html#second-banquet"><span class="pic"><img src="assets/images/details/hall-art-panels.jpg" alt="Render of arched art panels in the second banquet" loading="lazy" style="--pos:80% 50%"></span><h3>Second banquet</h3><p>A smaller hall for ring ceremonies, sangeets and dinners.</p></a>
-					<a class="amenity-card wide" href="weddings.html#lawn"><span class="pic"><img src="assets/images/details/lawn-arches.jpg" alt="Artist's impression of the lawn beside the arched buildings" loading="lazy"></span><h3>Open lawns</h3><p>Attached to the banquet, for the baraat, evening receptions and slow mornings.</p></a>
-					<a class="amenity-card" href="stay.html#rooms"><span class="pic"><img src="assets/images/details/room-headboard.jpg" alt="Render of a guest room with a patterned headboard" loading="lazy"></span><h3>Guest rooms</h3><p>Spacious rooms in the main building, a short walk from every venue.</p></a>
-					<a class="amenity-card" href="experiences.html#jacuzzi"><span class="pic"><img src="assets/images/details/round-pool.jpg" alt="Artist's impression of the raised round pool beside the main pool" loading="lazy" style="--pos:100% 50%"></span><h3>Jacuzzi</h3><p>Warm water beside the Mehendi and Haldi area.</p></a>
-					<a class="amenity-card wide" href="location.html#parking"><span class="pic"><img src="assets/images/details/arches-dusk.jpg" alt="Artist's impression of the driveway to the main building" loading="lazy" style="--pos:50% 100%"></span><h3>Arrival and parking</h3><p>Parking at reception, with a larger area for guests and coaches.</p></a>
+			<div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Amenities">
+				<div class="carousel-track" tabindex="-1">
+					<a class="amenity-card wide" href="experiences.html#pool"><img src="assets/images/details/pool-wide.jpg" alt="Artist's impression of the curved swimming pool" loading="lazy"><span class="card-text"><strong>Swimming pool with slides</strong><span>A large free-form pool, with slides for the children.</span></span></a>
+					<a class="amenity-card" href="stay.html#villas"><img src="assets/images/details/villa-front.jpg" alt="Artist's impression of a two-storey villa" loading="lazy" style="--pos:50% 40%"><span class="card-text"><strong>Private pools</strong><span>Every villa has a pool of its own.</span></span></a>
+					<a class="amenity-card" href="weddings.html#banquet"><img src="assets/images/details/banquet-lawn-wide.jpg" alt="Artist's impression of the banquet building across the lawn" loading="lazy" style="--pos:62% 50%"><span class="card-text"><strong>Grand banquet</strong><span>17,500 sq ft without a single pillar.</span></span></a>
+					<a class="amenity-card wide" href="weddings.html#second-banquet"><img src="assets/images/details/hall-evening.jpg" alt="Render of the second banquet hall with chandeliers" loading="lazy" style="--pos:50% 50%"><span class="card-text"><strong>Second banquet</strong><span>For ring ceremonies, sangeets and dinners.</span></span></a>
+					<a class="amenity-card" href="experiences.html#jacuzzi"><img src="assets/images/details/round-pool.jpg" alt="Artist's impression of the raised round pool beside the main pool" loading="lazy" style="--pos:100% 50%"><span class="card-text"><strong>Jacuzzi</strong><span>Warm water beside the Mehendi and Haldi area.</span></span></a>
+					<a class="amenity-card wide" href="weddings.html#lawn"><img src="assets/images/details/lawn-arches.jpg" alt="Artist's impression of the lawn beside the arched buildings" loading="lazy" style="--pos:40% 50%"><span class="card-text"><strong>Open lawns</strong><span>For the baraat, receptions and slow mornings.</span></span></a>
+					<a class="amenity-card" href="stay.html#rooms"><img src="assets/images/details/room-headboard.jpg" alt="Render of a guest room with a patterned headboard" loading="lazy" style="--pos:50% 50%"><span class="card-text"><strong>Guest rooms</strong><span>In the main building, close to every venue.</span></span></a>
+					<a class="amenity-card wide" href="location.html#parking"><img src="assets/images/details/arches-dusk.jpg" alt="Artist's impression of the driveway to the main building" loading="lazy" style="--pos:50% 100%"><span class="card-text"><strong>Arrival and parking</strong><span>Parking at reception, and more for coaches.</span></span></a>
 				</div>
-				<div class="slider-foot"><div class="slider-controls"><button type="button" data-prev aria-label="Previous">{{icon:arrow-left}}</button><button type="button" data-next aria-label="Next">{{icon:arrow-right}}</button><span class="slider-progress"><span></span></span></div></div>
+				<div class="wrap carousel-foot">
+					<div class="carousel-dots" role="group" aria-label="Choose an amenity"></div>
+					<div class="slider-controls"><button type="button" data-pause aria-label="Pause the slideshow">{{icon:pause}}</button><button type="button" data-prev aria-label="Previous amenity">{{icon:arrow-left}}</button><button type="button" data-next aria-label="Next amenity">{{icon:arrow-right}}</button></div>
+				</div>
 			</div>
 			<div class="wrap">
 				<div class="also reveal">
@@ -99,7 +109,6 @@
 						<li><a href="weddings.html#mandap">Temple with mandap, beside the pool</a></li>
 						<li><a href="weddings.html#mehendi-haldi">Mehendi and Haldi area</a></li>
 						<li><a href="experiences.html#nightclub">Night club for sangeets and after-parties</a></li>
-						<li><a href="dining.html">Wedding catering, with vegetarian and Jain menus planned</a></li>
 						<li><a href="experiences.html#more">Spa, gym and games room <span class="tba">(planned)</span></a></li>
 						<li><a href="amenities.html#activities">Yoga, cycling and bonfire evenings <span class="tba">(planned)</span></a></li>
 					</ul>
@@ -107,7 +116,26 @@
 			</div>
 		</section>
 
-		<section class="section tint">
+		<section class="section tint" id="dining">
+			<div class="wrap dining-home">
+				<div class="dining-copy reveal">
+					<h2 class="title">Dining</h2>
+					<p class="subtitle">Wedding feasts, long breakfasts and everything between</p>
+					<p>Every function gets a menu of its own, from something light for the haldi to a full spread at the reception. Vegetarian and Jain cooking is treated as seriously as the rest.</p>
+					<ul class="dining-list">
+						<li>Wedding and event catering</li>
+						<li>All-day restaurant <span class="tba">Planned</span></li>
+						<li>Poolside snacks and drinks <span class="tba">Planned</span></li>
+						<li>In-villa dining and barbecues <span class="tba">Planned</span></li>
+					</ul>
+					<div class="btn-row"><a class="btn" href="dining.html">Explore dining</a></div>
+				</div>
+				<figure class="reveal d1"><img src="assets/images/ai/main-building-pool-sunset.jpg" alt="Artist's impression of the pool and main building at sunset" loading="lazy" style="object-position:50% 70%"><figcaption>Evenings by the pool</figcaption></figure>
+				<figure class="reveal d2"><img src="assets/images/details/hall-evening.jpg" alt="Render of the second banquet hall with chandeliers" loading="lazy"><figcaption>The second banquet, for family dinners</figcaption></figure>
+			</div>
+		</section>
+
+		<section class="section" id="weddings">
 			<div class="wrap">
 				<div class="spaces" data-spaces>
 					<div class="spaces-pics reveal">
@@ -118,14 +146,15 @@
 						<img src="assets/images/details/round-pool.jpg" alt="Artist's impression of the raised round pool near the Mehendi and Haldi area" loading="lazy">
 					</div>
 					<div class="spaces-list reveal d1">
-						<h2 class="title">A place for every function</h2>
-						<p class="lead" style="margin-bottom:28px">Each ceremony has its own setting, so one can be dressed while the last is still being enjoyed.</p>
+						<h2 class="title">Weddings</h2>
+						<p class="subtitle">A place for every function</p>
+						<p class="lead" style="margin:0 0 28px">Each ceremony has its own setting, so one can be dressed while the last is still being enjoyed.</p>
 						<a class="space active" href="weddings.html#banquet"><strong>Grand Banquet</strong><span>17,500 sq ft, pillar-free, with a very high ceiling</span></a>
 						<a class="space" href="weddings.html#second-banquet"><strong>Second Banquet</strong><span>For sangeets, ring ceremonies and family dinners</span></a>
 						<a class="space" href="weddings.html#lawn"><strong>The Lawn</strong><span>Open air, opening straight off the banquet</span></a>
 						<a class="space" href="weddings.html#mandap"><strong>Temple and Mandap</strong><span>Pheras beside the water</span></a>
 						<a class="space" href="weddings.html#mehendi-haldi"><strong>Mehendi and Haldi</strong><span>A colourful day, with the jacuzzi close by</span></a>
-						<div class="btn-row"><a class="btn btn-dark" href="weddings.html">Explore weddings</a></div>
+						<div class="btn-row"><a class="btn" href="weddings.html">Explore weddings</a></div>
 					</div>
 				</div>
 			</div>
@@ -144,18 +173,18 @@
 			</div>
 		</section>
 
-		<section class="section">
+		<section class="section" id="gallery">
 			<div class="wrap">
 				<div class="section-head row reveal">
-					<div><h2 class="title">Inside the rooms and halls</h2><p class="lead">Pale plaster, warm timber and brass, drawn by our architects for the rooms and the second banquet.</p></div>
-					<a class="link-arrow" href="gallery.html">See the gallery {{icon:arrow-right}}</a>
+					<div><h2 class="title">Gallery</h2><p class="lead">A look at the halls, the rooms and the grounds, from our architects' drawings and artist's impressions.</p></div>
+					<a class="link-arrow" href="gallery.html">Open the full gallery {{icon:arrow-right}}</a>
 				</div>
 				<div class="interiors">
-					<button class="g-item a" type="button" data-lightbox="firstlook" data-caption="Guest room with a patterned headboard"><img src="assets/images/renders/room-bedroom.jpg" alt="Render of a guest room with a patterned headboard" loading="lazy"></button>
-					<button class="g-item b" type="button" data-lightbox="firstlook" data-caption="Brass wall light beside the glass shower"><img src="assets/images/details/bath-light.jpg" alt="Render of a brass wall light beside the bathroom mirror" loading="lazy"></button>
+					<button class="g-item a" type="button" data-lightbox="firstlook" data-caption="The second banquet, with its coffered ceiling and chandeliers"><img src="assets/images/details/hall-chandeliers.jpg" alt="Render of the coffered ceiling and chandeliers in the second banquet" loading="lazy"></button>
+					<button class="g-item b" type="button" data-lightbox="firstlook" data-caption="Dresser and wardrobe in a guest room (artist's impression)"><img src="assets/images/ai/room-vanity.jpg" alt="Artist's impression of a dresser and wardrobe niche with soft lighting" loading="lazy" style="object-position:50% 60%"></button>
 					<button class="g-item c" type="button" data-lightbox="firstlook" data-caption="Minibar and open wardrobe"><img src="assets/images/details/room-minibar.jpg" alt="Render of the minibar and open wardrobe" loading="lazy"></button>
-					<button class="g-item d" type="button" data-lightbox="firstlook" data-caption="Coffered ceiling and chandeliers in the second banquet"><img src="assets/images/details/hall-chandeliers.jpg" alt="Render of the coffered ceiling and chandeliers in the second banquet" loading="lazy"></button>
-					<button class="g-item e" type="button" data-lightbox="firstlook" data-caption="Guest corridor in the main building"><img src="assets/images/ai/corridor.jpg" alt="Artist's impression of the guest corridor" loading="lazy"></button>
+					<button class="g-item d" type="button" data-lightbox="firstlook" data-caption="The pool at dusk (artist's impression)"><img src="assets/images/details/pool-dusk.jpg" alt="Artist's impression of the pool and main building at dusk" loading="lazy"></button>
+					<button class="g-item e" type="button" data-lightbox="firstlook" data-caption="Guest corridor in the main building (artist's impression)"><img src="assets/images/ai/corridor.jpg" alt="Artist's impression of the guest corridor" loading="lazy"></button>
 				</div>
 			</div>
 		</section>

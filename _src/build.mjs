@@ -36,6 +36,7 @@ const icons = {
 	train: '<rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h.01M16 15h.01"/>',
 	city: '<rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
 	clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+	pause: '<path d="M8 5v14M16 5v14"/>',
 	play: '<path d="M7 4l13 8-13 8z"/>',
 	instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
 	facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
@@ -81,43 +82,36 @@ const icons = {
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(icons).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')}</defs></svg>`;
 export const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
+// The sections visitors look for most sit directly in the top bar. On the homepage each
+// link with a `home` id jumps to that section; on every other page it opens the full page.
 const navTree = [
-	{ key: 'about', label: 'About', href: 'about.html' },
-	{ key: 'stay', label: 'Stay', children: [
-		{ href: 'stay.html', label: 'Stay overview', sub: 'Rooms and villas at a glance' },
-		{ href: 'stay.html#rooms', label: 'Rooms', sub: 'Guest rooms in the main building' },
-		{ href: 'stay.html#villas', label: 'Private Pool Villas', sub: 'Villas with a pool of their own' }
-	] },
-	{ key: 'weddings', label: 'Weddings', children: [
-		{ href: 'weddings.html', label: 'Weddings overview', sub: 'Venues, plan and packages' },
-		{ href: 'weddings.html#venues', label: 'Venues', sub: 'Banquets, lawn, mandap, Mehendi-Haldi' },
-		{ href: 'weddings.html#packages', label: 'Wedding packages', sub: 'Stay, food and décor tiers' },
-		{ href: 'weddings.html#plan', label: 'Plan your wedding', sub: 'Share your date and guest count' }
-	] },
-	{ key: 'experiences', label: 'Experiences', children: [
+	{ key: 'rooms', label: 'Rooms', href: 'stay.html#rooms', home: 'rooms' },
+	{ key: 'villas', label: 'Private Villas', href: 'stay.html#villas', home: 'villas' },
+	{ key: 'amenities', label: 'Amenities', href: 'amenities.html', home: 'amenities' },
+	{ key: 'dining', label: 'Dining', href: 'dining.html', home: 'dining' },
+	{ key: 'weddings', label: 'Weddings', href: 'weddings.html', home: 'weddings' },
+	{ key: 'gallery', label: 'Gallery', href: 'gallery.html', home: 'gallery' },
+	{ key: 'more', label: 'More', children: [
+		{ href: 'about.html', label: 'About the resort', sub: 'Who is building it, and why' },
 		{ href: 'experiences.html', label: 'Leisure & pool', sub: 'Slides, jacuzzi, night club' },
-		{ href: 'dining.html', label: 'Dining', sub: 'Multi-cuisine, veg and Jain' },
 		{ href: 'events.html', label: 'Corporate & social', sub: 'Birthdays, offsites, conferences' },
-		{ href: 'amenities.html', label: 'All amenities', sub: 'Pool, villas, parking & more' }
-	] },
-	{ key: 'gallery', label: 'Gallery', href: 'gallery.html' },
-	{ key: 'visit', label: 'Visit', children: [
-		{ href: 'location.html', label: 'Location & getting here', sub: 'Map, distances, parking' },
+		{ href: 'location.html', label: 'Location', sub: 'Map, distances, parking' },
 		{ href: 'destinations.html', label: 'Explore Ranchi', sub: 'Waterfalls, temples, day trips' },
-		{ href: 'offers.html', label: 'Offers & updates', sub: 'Early-bird dates, progress news' },
+		{ href: 'offers.html', label: 'Offers & updates', sub: 'Early-bird dates, site news' },
 		{ href: 'faqs.html', label: 'FAQs', sub: 'Policies and practical answers' },
 		{ href: 'contact.html', label: 'Contact & site visit', sub: 'Book a visit, call or WhatsApp' }
 	] }
 ];
+const jumpLinks = navTree.filter((i) => i.home).map((i) => `<a href="#${i.home}">${i.label}</a>`).join('');
 
 function header(page) {
 	const items = navTree.map((item) => {
 		const active = item.key === page.nav ? ' active' : '';
 		if (!item.children) {
-			return `<div class="nav-item${active}"><a class="nav-link" href="${item.href}"${item.href === page.file ? ' aria-current="page"' : ''}>${item.label}</a></div>`;
+			return `<div class="nav-item${active}"><a class="nav-link" href="${page.file === 'index.html' && item.home ? `#${item.home}` : item.href}"${item.href === page.file ? ' aria-current="page"' : ''}>${item.label}</a></div>`;
 		}
 		const links = item.children.map((c) => `<a href="${c.href}"${c.href === page.file ? ' aria-current="page"' : ''}>${c.label}<small>${c.sub}</small></a>`).join('');
-		return `<div class="nav-item${active}"><button class="nav-link" type="button" aria-expanded="false">${item.label} ${icon('chevron-down')}</button><div class="dropdown">${links}</div></div>`;
+		return `<div class="nav-item${active}"><button class="nav-link" type="button" aria-expanded="false">${item.label} ${icon('chevron-down')}</button><div class="dropdown dropdown-wide">${links}</div></div>`;
 	}).join('\n\t\t\t\t');
 	return `<a class="skip-link" href="#main">Skip to content</a>
 	<div class="announce">Wedding dates for the opening season are open for enquiry. <a href="offers.html#early-bird">Request a date</a></div>
@@ -251,7 +245,7 @@ function layout(page, body) {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${page.title}</title>
 	<meta name="description" content="${page.desc}">
-	<meta name="theme-color" content="#12342a">
+	<meta name="theme-color" content="#0e4a4a">
 	${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="German Resort, Ranchi">
@@ -289,6 +283,7 @@ for (const name of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
 	const m = raw.match(/^<!--(\{[\s\S]*?\})-->\n?/);
 	const page = { file: name, ...(m ? JSON.parse(m[1]) : {}) };
 	let body = m ? raw.slice(m[0].length) : raw;
+	body = body.replace('{{jumplinks}}', jumpLinks);
 	body = body.replace(/\{\{icon:([\w-]+)\}\}/g, (_, n) => {
 		if (!icons[n]) throw new Error(`Unknown icon ${n} in ${name}`);
 		return icon(n);
