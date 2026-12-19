@@ -1,5 +1,5 @@
-<!--{"title":"German Resort, Ranchi | Weddings, Pool Villas & Vacations in Jharkhand","desc":"Where Ranchi celebrates, stays and unwinds. Jharkhand's grand destination resort for weddings and vacations, with a 17,500 sq ft pillar-free banquet, private-pool villas, pool with slides and a temple mandap.","nav":"home","ogImage":"ai/main-building-driveway.jpg","schema":{"@context":"https://schema.org","@type":"Resort","name":"German Resort","description":"Destination resort in Ranchi, Jharkhand for weddings and vacations, with private-pool villas, a pillar-free 17,500 sq ft banquet, swimming pool with slides, night club and temple with mandap.","image":"https://www.germanresort.in/assets/images/ai/main-building-driveway.jpg","address":{"@type":"PostalAddress","addressLocality":"Ranchi","addressRegion":"Jharkhand","addressCountry":"IN"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Private pool villas","value":true},{"@type":"LocationFeatureSpecification","name":"Swimming pool with slides","value":true},{"@type":"LocationFeatureSpecification","name":"Pillar-free banquet hall","value":true},{"@type":"LocationFeatureSpecification","name":"Parking","value":true}]}}-->
-		<section class="hero" data-hero aria-label="Welcome to German Resort">
+<!--{"title":"German Resorts, Ranchi | Weddings, Pool Villas & Vacations in Jharkhand","desc":"Where Ranchi celebrates, stays and unwinds. Jharkhand's grand destination resort for weddings and vacations, with a 17,500 sq ft pillar-free banquet, private-pool villas, pool with slides and a temple mandap.","nav":"home","ogImage":"ai/main-building-driveway.jpg","schema":{"@context":"https://schema.org","@type":"Resort","name":"German Resorts","description":"Destination resort in Ranchi, Jharkhand for weddings and vacations, with private-pool villas, a pillar-free 17,500 sq ft banquet, swimming pool with slides, night club and temple with mandap.","image":"https://www.germanresort.in/assets/images/ai/main-building-driveway.jpg","address":{"@type":"PostalAddress","addressLocality":"Ranchi","addressRegion":"Jharkhand","addressCountry":"IN"},"telephone":"+919835654360","hasMap":"https://maps.app.goo.gl/FwcRSK4erEfD1KUC9","geo":{"@type":"GeoCoordinates","latitude":23.4398665,"longitude":85.1021898},"sameAs":["https://www.instagram.com/germanresorts","https://www.facebook.com/share/1ChXLXAHvz/"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Private pool villas","value":true},{"@type":"LocationFeatureSpecification","name":"Swimming pool with slides","value":true},{"@type":"LocationFeatureSpecification","name":"Pillar-free banquet hall","value":true},{"@type":"LocationFeatureSpecification","name":"Parking","value":true}]}}-->
+		<section class="hero" data-hero aria-label="Welcome to German Resorts">
 			<div class="hero-slides">
 				<div class="hero-slide active" style="--pos:50% 58%"><img src="assets/images/ai/main-building-driveway.jpg" alt="Artist's impression of the arched main building, driveway and pool at sunset" fetchpriority="high"></div>
 				<div class="hero-slide" style="--pos:50% 52%"><img src="assets/images/ai/villas-driveway.jpg" alt="Artist's impression of the two-storey villas along a palm-lined drive" loading="lazy"></div>
@@ -24,25 +24,39 @@
 					<button type="button" aria-label="Show the pool">Pool</button>
 				</div>
 			</div>
+			<svg class="wave hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="back" d="M760 110C980 84 1090 40 1240 26C1330 18 1400 22 1440 12V110Z"/><path d="M0 34C200 60 420 88 700 88S1180 62 1440 74V110H0Z"/></svg>
 		</section>
 
 		<nav class="subnav jumpbar" aria-label="Jump to a section">
 			<div class="wrap">{{jumplinks}}</div>
 		</nav>
 
-		<section class="section section-intro">
-			<div class="wrap">
-				<div class="intro reveal">
-					<h2>German Resort brings villas with private pools, guest rooms, open lawns and two banquet halls together on one green property in Ranchi.</h2>
-					<div>
-						<p>Come for a weekend by the water, or bring the whole family for a wedding that runs from the haldi to the reception without anyone changing address.</p>
-						<a class="link-arrow" href="about.html">About the resort {{icon:arrow-right}}</a>
-					</div>
+		<section class="section-intro">
+			{{art:frames}}
+			<div class="wrap intro">
+				<div class="collage reveal">
+					<span class="collage-blob" aria-hidden="true"></span>
+					{{art:palm}}
+					<span class="pic a"><img src="assets/images/details/pool-wide.jpg" alt="Artist's impression of the curved swimming pool" loading="lazy"></span>
+					<span class="pic b"><img src="assets/images/details/villas-row.jpg" alt="Artist's impression of the villas in the evening" loading="lazy"></span>
+					<span class="pic c"><img src="assets/images/details/pool-dusk.jpg" alt="Artist's impression of the main building and pool at sunset" loading="lazy"></span>
+				</div>
+				<div class="intro-copy reveal d1">
+					<p class="eyebrow">Welcome to German Resorts</p>
+					<h2>Room for big weddings and <em>slow weekends.</em></h2>
+					<p>Villas with private pools, guest rooms, two banquet halls and open lawns, all on one green property.</p>
+					<ul class="intro-links">
+						<li><a href="#villas"><span>{{icon:waves}}</span>Private pools</a></li>
+						<li><a href="#weddings"><span>{{icon:ring}}</span>Weddings</a></li>
+						<li><a href="#rooms"><span>{{icon:bed}}</span>Rooms</a></li>
+						<li><a href="#amenities"><span>{{icon:leaf}}</span>Open lawns</a></li>
+					</ul>
 				</div>
 			</div>
+			<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 46C220 84 430 70 690 44S1180 4 1440 40V90H0Z"/></svg>
 		</section>
 
-		<section class="section section-rooms" id="rooms">
+		<section class="section section-rooms tint" id="rooms">
 			<div class="wrap">
 				<div class="rooms-home">
 					<a class="rooms-main reveal" href="stay.html#rooms"><img src="assets/images/renders/room-bedroom.jpg" alt="Render of a guest room with a king bed and patterned headboard" loading="lazy"></a>
@@ -258,8 +272,8 @@
 						</div>
 					</div>
 					<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
-					<button class="btn" type="submit">Register interest {{icon:arrow-right}}</button>
-					<p class="form-note">By registering you agree to be contacted about German Resort. See our <a href="privacy.html"><u>privacy policy</u></a>.</p>
+					<button class="btn" type="submit">Register interest {{icon:whatsapp}}</button>
+					<p class="form-note">By registering you agree to be contacted about German Resorts. See our <a href="privacy.html"><u>privacy policy</u></a>.</p>
 					<p class="form-status" role="status"></p>
 				</form>
 			</div>

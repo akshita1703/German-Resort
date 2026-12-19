@@ -1,13 +1,13 @@
-<!--{"title":"Location & Getting Here | German Resort, Ranchi","desc":"Map, address, distances from Ranchi airport, railway station and city centre, directions and parking at German Resort, Ranchi.","nav":"more","crumb":{"label":"Location &amp; getting here"},"hero":{"img":"construction/site-lawn-wide.jpg","alt":"Open lawns at the resort site","h1":"Location and getting here","text":"In Ranchi, Jharkhand, within easy reach of the airport, the railway station and the city.","compact":true}}-->
+<!--{"title":"Location & Getting Here | German Resorts, Ranchi","desc":"Map, address, distances from Ranchi airport, railway station and city centre, directions and parking at German Resorts, Ranchi.","nav":"more","crumb":{"label":"Location &amp; getting here"},"hero":{"img":"construction/site-lawn-wide.jpg","alt":"Open lawns at the resort site","h1":"Location and getting here","text":"In Ranchi, Jharkhand, within easy reach of the airport, the railway station and the city.","compact":true}}-->
 		<section class="section">
-			<div class="wrap booking" style="grid-template-columns:1.3fr .7fr">
-				<div class="map-embed reveal"><iframe data-map title="German Resort on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+			<div class="wrap booking booking-map">
+				<div class="map-embed reveal"><iframe data-map title="German Resorts on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 				<div class="contact-cards reveal d1">
-					<div class="contact-card">{{icon:pin}}<div><small>Sales office address</small><strong data-site="address"></strong></div></div>
-					<a class="contact-card" data-link="directions" href="#">{{icon:navigation}}<div><small>Directions</small><strong>Open in Google Maps</strong></div></a>
-					<button class="contact-card" type="button" data-copy="address" style="text-align:left;cursor:pointer;font:inherit">{{icon:copy}}<div><small>Share</small><strong>Copy address</strong></div></button>
+					<a class="contact-card" data-link="map" href="#">{{icon:pin}}<div><small>The resort</small><strong>Open the pin in Google Maps</strong></div></a>
+					<a class="contact-card" data-link="directions" href="#">{{icon:navigation}}<div><small>Directions</small><strong>Start a route from where you are</strong></div></a>
+					<button class="contact-card" type="button" data-copy="map" style="text-align:left;cursor:pointer;font:inherit">{{icon:copy}}<div><small>Share with guests</small><strong>Copy the map link</strong></div></button>
 					<a class="contact-card" data-link="tel" href="#">{{icon:phone}}<div><small>Need help finding us?</small><strong data-site="phone"></strong></div></a>
-					<p class="muted" style="font-size:14px;margin:4px 0 0">The map shows our sales office. The resort's exact location will be added soon.</p>
+					<div class="contact-card">{{icon:briefcase}}<div><small>Sales office</small><strong data-site="address"></strong></div></div>
 				</div>
 			</div>
 		</section>
@@ -15,17 +15,17 @@
 		<section class="section-sm tint">
 			<div class="wrap">
 				<div class="section-head reveal">
-					<div><h2 class="title">Distances</h2></div>
-					<p class="lead">Distances and drive times will be confirmed against the final site pin.</p>
+					<div><h2 class="title">Getting here</h2></div>
+					<p class="lead">Open a route for the current distance and drive time to the resort.</p>
 				</div>
 				<div class="table-wrap reveal">
 					<table>
-						<thead><tr><th>From</th><th>Distance</th><th>Approx. drive</th><th></th></tr></thead>
+						<thead><tr><th>From</th><th>Route to the resort</th></tr></thead>
 						<tbody>
-							<tr><td>{{icon:plane}}Birsa Munda Airport (IXR)</td><td><span class="tba">TBA km</span></td><td><span class="tba">TBA min</span></td><td><a class="link-arrow" href="https://www.google.com/maps/search/Birsa+Munda+Airport+Ranchi" target="_blank" rel="noopener">Map</a></td></tr>
-							<tr><td>{{icon:train}}Ranchi Junction railway station</td><td><span class="tba">TBA km</span></td><td><span class="tba">TBA min</span></td><td><a class="link-arrow" href="https://www.google.com/maps/search/Ranchi+Junction+railway+station" target="_blank" rel="noopener">Map</a></td></tr>
-							<tr><td>{{icon:train}}Hatia railway station</td><td><span class="tba">TBA km</span></td><td><span class="tba">TBA min</span></td><td><a class="link-arrow" href="https://www.google.com/maps/search/Hatia+railway+station" target="_blank" rel="noopener">Map</a></td></tr>
-							<tr><td>{{icon:city}}Ranchi city centre (Firayalal Chowk)</td><td><span class="tba">TBA km</span></td><td><span class="tba">TBA min</span></td><td><a class="link-arrow" href="https://www.google.com/maps/search/Firayalal+Chowk+Ranchi" target="_blank" rel="noopener">Map</a></td></tr>
+							<tr><td>{{icon:plane}}Birsa Munda Airport (IXR)</td><td><a class="link-arrow" data-from="Birsa+Munda+Airport+Ranchi" href="https://maps.app.goo.gl/FwcRSK4erEfD1KUC9" target="_blank" rel="noopener">See the route {{icon:arrow-right}}</a></td></tr>
+							<tr><td>{{icon:train}}Ranchi Junction railway station</td><td><a class="link-arrow" data-from="Ranchi+Junction+railway+station" href="https://maps.app.goo.gl/FwcRSK4erEfD1KUC9" target="_blank" rel="noopener">See the route {{icon:arrow-right}}</a></td></tr>
+							<tr><td>{{icon:train}}Hatia railway station</td><td><a class="link-arrow" data-from="Hatia+railway+station" href="https://maps.app.goo.gl/FwcRSK4erEfD1KUC9" target="_blank" rel="noopener">See the route {{icon:arrow-right}}</a></td></tr>
+							<tr><td>{{icon:city}}Ranchi city centre (Firayalal Chowk)</td><td><a class="link-arrow" data-from="Firayalal+Chowk+Ranchi" href="https://maps.app.goo.gl/FwcRSK4erEfD1KUC9" target="_blank" rel="noopener">See the route {{icon:arrow-right}}</a></td></tr>
 						</tbody>
 					</table>
 				</div>
@@ -62,7 +62,7 @@
 					<div class="field"><label for="l-date">Arrival date</label><input id="l-date" name="date" type="date"></div>
 					<div class="field full"><label for="l-msg">Notes</label><textarea id="l-msg" name="message" placeholder="Flight / train number, number of guests…"></textarea></div>
 					<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
-					<button class="btn" type="submit">Send request {{icon:arrow-right}}</button>
+					<button class="btn" type="submit">Send request {{icon:whatsapp}}</button>
 					<p class="form-status" role="status"></p>
 				</form>
 			</div>

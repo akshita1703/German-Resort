@@ -1,4 +1,4 @@
-// Decorative vector artwork for German Resort, drawn in code so it stays crisp and
+// Decorative vector artwork for German Resorts, drawn in code so it stays crisp and
 // takes its colour from CSS (currentColor). Used by build.mjs as {{art:name}} in pages
 // and directly in the shared templates.
 
@@ -84,7 +84,30 @@ const birds = `<div class="art-birds" aria-hidden="true"><svg viewBox="0 0 160 7
 // Drifting leaves for light sections.
 const leaves = `<div class="art-leaves" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map((i) => `<svg class="leaf l${i}" viewBox="-2 -8 26 16" focusable="false"><path d="${leafPath}" fill="currentColor"/></svg>`).join('')}</div>`;
 
+// Homepage introduction: soft, slightly uneven frames for the three photographs. Points are
+// fractions of the picture box, so the frames scale with it. `rad` is the corner radius.
+function softFrame(id, points, rad, ratio) {
+	const n = points.length;
+	const toward = (p, q) => {
+		const dx = (q[0] - p[0]) * ratio, dy = q[1] - p[1], len = Math.hypot(dx, dy);
+		const k = Math.min(rad / len, 0.5);
+		return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k].map((v) => Math.round(v * 1e4) / 1e4).join(' ');
+	};
+	const d = points.map((p, i) => `${i ? 'L' : 'M'}${toward(p, points[(i + n - 1) % n])}Q${p.join(' ')} ${toward(p, points[(i + 1) % n])}`).join('') + 'Z';
+	return `<clipPath id="${id}" clipPathUnits="objectBoundingBox"><path d="${d}"/></clipPath>`;
+}
+const frames = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>` +
+	softFrame('frame-a', [[0, 0.08], [0.95, 0], [1, 0.9], [0.36, 1], [0.22, 0.9], [0, 0.87]], 0.13, 1) +
+	softFrame('frame-b', [[0, 0], [1, 0.09], [1, 0.95], [0.04, 1]], 0.15, 0.95) +
+	softFrame('frame-c', [[0, 0.22], [0.96, 0], [1, 0.97], [0.04, 0.95]], 0.22, 2) + '</defs></svg>';
+const palm = `<svg class="collage-palm" viewBox="0 0 70 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+	<path d="M34 34C30 54 28 76 30 98M38 35C34 54 33 76 35 98M30 56l5 1M28.500 70l5.500 1M28.500 84l5.500 .5"/>
+	<path d="M36 34C28 20 14 18 4 28C16 25 27 28 36 34ZM36 34C30 14 18 6 8 8C20 12 29 22 36 34ZM36 34C36 16 44 5 56 4C47 12 40 22 36 34ZM36 34C46 20 58 18 67 27C56 25 45 28 36 34ZM36 34C48 32 57 38 60 49C53 41 45 36 36 34ZM36 34C24 33 15 39 12 50C19 42 27 37 36 34Z"/>
+</svg>`;
+
 export const art = {
+	frames,
+	palm,
 	divider,
 	emblem: `<svg class="art art-emblem" viewBox="128 16 64 40" aria-hidden="true" focusable="false">${emblem}</svg>`,
 	skyline: skyline(),

@@ -1,29 +1,24 @@
 ﻿/* ==========================================================================
-   German Resort, Ranchi — site behaviour
+   German Resorts, Ranchi — site behaviour
    Edit SITE below once the client confirms contact details. Every phone,
    WhatsApp, email and map link on the site is filled from here.
    ========================================================================== */
 const SITE = {
-	name: 'German Resort',
-	phone: '+91 00000 00000',          // TODO: client to confirm (form item 48)
-	whatsapp: '910000000000',          // TODO: digits only, with country code (form item 47)
+	name: 'German Resorts',
+	phone: '+91 98356 54360',
+	whatsapp: '919835654360',          // digits only, with country code. Every enquiry form opens this chat.
 	email: 'enquiry@germanresort.in',  // TODO: client to confirm
 	address: '1st Floor, Holding No 470/Z52/A, Nirla Maidan, Ratu Road, Ranchi, Jharkhand 834001',
-	mapQuery: 'Ratu Road, Ranchi, Jharkhand 834001', // TODO: replace with resort Google Maps pin
-	instagram: '#', facebook: '#', youtube: '#',
-	// Set to a Formspree / Google Apps Script / CRM URL to receive enquiries.
-	// While empty, submissions are stored in this browser (localStorage) for demo.
-	formEndpoint: '',
+	mapUrl: 'https://maps.app.goo.gl/FwcRSK4erEfD1KUC9', // the resort's pin
+	mapQuery: '23.4398665,85.1021898',                   // the same pin as coordinates, for the map and routes
+	instagram: 'https://www.instagram.com/germanresorts',
+	facebook: 'https://www.facebook.com/share/1ChXLXAHvz/',
 	openingDate: '' // e.g. '2027-03-01' — shows a live countdown when set
 };
 
 document.documentElement.classList.remove('no-js');
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-const storage = {
-	get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
-	set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } }
-};
 
 /* ---------- Contact details from SITE ---------- */
 const waLink = (text) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text || `Hello ${SITE.name}, I'd like to know more.`)}`;
@@ -31,10 +26,11 @@ $$('[data-site]').forEach((el) => { el.textContent = SITE[el.dataset.site]; });
 $$('[data-link="tel"]').forEach((el) => { el.href = `tel:${SITE.phone.replace(/\s/g, '')}`; });
 $$('[data-link="mail"]').forEach((el) => { el.href = `mailto:${SITE.email}`; });
 $$('[data-link="wa"]').forEach((el) => { el.href = waLink(el.dataset.waText); el.target = '_blank'; el.rel = 'noopener'; });
-$$('[data-link="map"]').forEach((el) => { el.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapQuery)}`; el.target = '_blank'; el.rel = 'noopener'; });
+$$('[data-link="map"]').forEach((el) => { el.href = SITE.mapUrl; el.target = '_blank'; el.rel = 'noopener'; });
 $$('[data-link="directions"]').forEach((el) => { el.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.mapQuery)}`; el.target = '_blank'; el.rel = 'noopener'; });
-$$('[data-link="instagram"],[data-link="facebook"],[data-link="youtube"]').forEach((el) => { el.href = SITE[el.dataset.link]; });
-$$('iframe[data-map]').forEach((el) => { el.src = `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&z=13&output=embed`; });
+$$('[data-from]').forEach((el) => { el.href = `https://www.google.com/maps/dir/?api=1&origin=${el.dataset.from}&destination=${encodeURIComponent(SITE.mapQuery)}`; });
+$$('[data-link="instagram"],[data-link="facebook"]').forEach((el) => { el.href = SITE[el.dataset.link]; el.target = '_blank'; el.rel = 'noopener'; });
+$$('iframe[data-map]').forEach((el) => { el.src = `https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&z=14&output=embed`; });
 $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
 /* ---------- Toast ---------- */
@@ -621,43 +617,38 @@ function collect(form) {
 	});
 	Object.keys(data).forEach((k) => { if (Array.isArray(data[k])) data[k] = data[k].join(', '); });
 	data.form = form.dataset.form;
-	data.page = location.pathname.split('/').pop() || 'index.html';
-	data.submitted_at = new Date().toISOString();
 	return data;
 }
 
-async function submitForm(form) {
-	const btn = $('button[type="submit"]', form);
-	const status = $('.form-status', form);
-	const label = btn.innerHTML;
-	btn.disabled = true;
-	btn.innerHTML = 'Sending…';
+/* Every form is delivered through WhatsApp: the details are written into a chat with the
+   resort, and the visitor presses send there. */
+const FORM_TITLES = { wedding: 'Wedding enquiry', stay: 'Stay enquiry', visit: 'Site visit request', event: 'Event enquiry', interest: 'Register my interest', 'early-bird': 'Early-bird wedding date request', contact: 'Message', quick: 'Enquiry', directions: 'Pickup / directions request' };
+const FIELD_LABELS = { name: 'Name', phone: 'Phone', email: 'Email', interest: 'Interested in', interests: 'Interested in', date: 'Preferred date', flexible: 'Dates flexible', message: 'Message' };
+const fieldLabel = (key) => FIELD_LABELS[key] || key.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
+function fieldValue(value) {
+	const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+	return d ? new Date(d[1], d[2] - 1, d[3]).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : value;
+}
+const enquiryRows = (data) => Object.entries(data)
+	.filter(([k, v]) => v && v.trim() && k !== 'form' && k !== 'website')
+	.map(([k, v]) => [fieldLabel(k), fieldValue(v.trim())]);
+const enquiryMessage = (data) => `Hello ${SITE.name},\n\n*${FORM_TITLES[data.form] || 'Enquiry'}*\n${enquiryRows(data).map(([k, v]) => `${k}: ${v}`).join('\n')}`;
+
+// Opens the chat in a new tab. Returns false when the browser blocks new tabs.
+function openWhatsApp(text) {
+	const tab = window.open(waLink(text), '_blank');
+	if (!tab) return false;
+	tab.opener = null;
+	return true;
+}
+
+function submitForm(form) {
 	const data = collect(form);
-	try {
-		if (SITE.formEndpoint) {
-			const res = await fetch(SITE.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-			if (!res.ok) throw new Error(res.statusText);
-		} else {
-			const saved = storage.get('gr-enquiries', []);
-			saved.push(data);
-			storage.set('gr-enquiries', saved);
-		}
-		try { sessionStorage.setItem('gr-last-enquiry', JSON.stringify(data)); } catch { /* ignore */ }
-		if (form.dataset.inline !== undefined) {
-			form.reset();
-			status.className = 'form-status show ok';
-			status.textContent = form.dataset.success || 'Thank you. We will be in touch shortly.';
-			btn.disabled = false;
-			btn.innerHTML = label;
-			return;
-		}
-		location.href = `thank-you.html?type=${encodeURIComponent(form.dataset.form)}`;
-	} catch (err) {
-		status.className = 'form-status show err';
-		status.innerHTML = `Sorry, that didn't go through. Please try again, or <a href="${waLink('Hello, I tried to send an enquiry from your website.')}" target="_blank" rel="noopener"><u>message us on WhatsApp</u></a>.`;
-		btn.disabled = false;
-		btn.innerHTML = label;
-	}
+	// Show the chosen option as the visitor read it, not its internal value.
+	$$('select', form).forEach((s) => { if (data[s.name]) data[s.name] = s.selectedOptions[0].textContent.trim(); });
+	try { sessionStorage.setItem('gr-last-enquiry', JSON.stringify(data)); } catch { /* ignore */ }
+	const text = enquiryMessage(data);
+	location.href = openWhatsApp(text) ? `thank-you.html?type=${encodeURIComponent(data.form)}` : waLink(text);
 }
 
 $$('form.js-form').forEach((form) => {
@@ -695,10 +686,9 @@ $$('form.newsletter').forEach((form) => {
 		const input = $('input', form);
 		const msg = form.nextElementSibling;
 		if (!input.checkValidity() || !input.value) { msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
-		const list = storage.get('gr-updates', []);
-		list.push({ email: input.value, at: new Date().toISOString() });
-		storage.set('gr-updates', list);
-		msg.textContent = "You're on the list. We'll share progress and launch news.";
+		const text = `Hello ${SITE.name}, please add me to your construction updates.\nEmail: ${input.value}`;
+		if (!openWhatsApp(text)) { location.href = waLink(text); return; }
+		msg.textContent = 'WhatsApp has opened with your request. Press send there to join.';
 		form.reset();
 	});
 });
@@ -749,8 +739,8 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- Copy to clipboard ---------- */
 $$('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
-	const text = btn.dataset.copy === 'address' ? SITE.address : btn.dataset.copy;
-	try { await navigator.clipboard.writeText(text); showToast('Copied to clipboard'); } catch { showToast(text); }
+	const text = btn.dataset.copy === 'map' ? SITE.mapUrl : btn.dataset.copy;
+	try { await navigator.clipboard.writeText(text); showToast('Map link copied'); } catch { showToast(text); }
 }));
 
 /* ---------- Thank-you page ---------- */
@@ -758,21 +748,22 @@ const thanks = $('[data-thanks]');
 if (thanks) {
 	let data = {};
 	try { data = JSON.parse(sessionStorage.getItem('gr-last-enquiry')) || {}; } catch { /* ignore */ }
-	const labels = { wedding: 'wedding enquiry', stay: 'stay enquiry', visit: 'site-visit request', event: 'event enquiry', interest: 'registration', 'early-bird': 'early-bird date request', contact: 'message', quick: 'enquiry', directions: 'request' };
 	const type = new URLSearchParams(location.search).get('type') || data.form || 'quick';
 	const first = (data.name || '').trim().split(' ')[0];
 	$('[data-thanks-name]').textContent = first ? `, ${first}` : '';
-	$('[data-thanks-type]').textContent = labels[type] || 'enquiry';
-	const lines = Object.entries(data)
-		.filter(([k, v]) => v && !['form', 'page', 'submitted_at', 'website'].includes(k))
-		.map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`);
+	$('[data-thanks-type]').textContent = (FORM_TITLES[type] || 'Enquiry').toLowerCase();
+	const rows = enquiryRows(data);
 	const summary = $('[data-thanks-summary]');
-	if (lines.length && summary) {
+	if (rows.length && summary) {
 		summary.hidden = false;
-		$('ul', summary).innerHTML = lines.map((l) => `<li>${l.replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</li>`).join('');
+		$('ul', summary).append(...rows.map(([k, v]) => {
+			const li = document.createElement('li');
+			li.textContent = `${k}: ${v}`;
+			return li;
+		}));
 	}
 	const wa = $('[data-thanks-wa]');
-	if (wa) wa.href = waLink(`Hello ${SITE.name}, I just sent a ${labels[type] || 'enquiry'} from your website.\n\n${lines.join('\n')}`);
+	if (wa) wa.href = waLink(rows.length ? enquiryMessage(data) : '');
 }
 
 /* ---------- Artwork: draw-in emblems, image-grid fades, parallax ---------- */

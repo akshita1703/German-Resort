@@ -40,7 +40,6 @@ const icons = {
 	play: '<path d="M7 4l13 8-13 8z"/>',
 	instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
 	facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
-	youtube: '<path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="M10 15l5-3-5-3z"/>',
 	spa: '<path d="M12 20c-4 0-8-3-8-8 3 0 6 1.5 8 4 2-2.5 5-4 8-4 0 5-4 8-8 8zM12 16c-1.5-2-2-4-2-6s1-4 2-6c1 2 2 4 2 6s-.5 4-2 6z"/>',
 	dumbbell: '<path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/>',
 	balloon: '<path d="M12 2a6 6 0 0 0-6 6c0 4 6 9 6 9s6-5 6-9a6 6 0 0 0-6-6zM12 17c0 2-2 3-1 5"/>',
@@ -117,14 +116,13 @@ function header(page) {
 	<div class="announce">Wedding dates for the opening season are open for enquiry. <a href="offers.html#early-bird">Request a date</a></div>
 	<header class="header${page.solid ? ' always-solid' : ''}">
 		<div class="wrap header-inner">
-			<a class="brand" href="index.html" aria-label="German Resort, Ranchi: home">
+			<a class="brand" href="index.html" aria-label="German Resorts, Ranchi: home">
 				<span class="brand-mark has-logo" aria-hidden="true"><img class="brand-logo logo-on-dark" src="assets/logo/emblem-white.png" alt="" width="346" height="313"><img class="brand-logo logo-on-light" src="assets/logo/emblem.png" alt="" width="346" height="313"></span>
-				<span class="brand-name">German Resort<small>Ranchi, Jharkhand</small></span>
+				<span class="brand-name">German Resorts<small>Ranchi, Jharkhand</small></span>
 			</a>
 			<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span></button>
 			<nav class="nav" id="primary-nav" aria-label="Main">
 				${items}
-				<button class="btn btn-sm" type="button" data-enquire>Enquire now</button>
 			</nav>
 		</div>
 	</header>`;
@@ -134,12 +132,11 @@ const footer = `<footer class="footer">
 		<div class="wrap">
 			<div class="footer-top">
 				<div>
-					<a class="brand" href="index.html" aria-label="German Resort home"><img class="footer-logo" src="assets/logo/logo-white.png" alt="German Resorts: Inspired by Nature" width="589" height="496" loading="lazy"></a>
+					<a class="brand" href="index.html" aria-label="German Resorts home"><img class="footer-logo" src="assets/logo/logo-white.png" alt="German Resorts: Inspired by Nature" width="589" height="496" loading="lazy"></a>
 					<p>A destination resort for weddings and holidays, opening soon in Ranchi, Jharkhand.</p>
 					<div class="socials">
 						<a data-link="instagram" href="#" aria-label="Instagram">${icon('instagram')}</a>
 						<a data-link="facebook" href="#" aria-label="Facebook">${icon('facebook')}</a>
-						<a data-link="youtube" href="#" aria-label="YouTube">${icon('youtube')}</a>
 						<a data-link="wa" href="#" aria-label="WhatsApp">${icon('whatsapp')}</a>
 					</div>
 				</div>
@@ -170,7 +167,8 @@ const footer = `<footer class="footer">
 					<ul class="footer-contact">
 						<li>${icon('phone')}<a data-link="tel" href="#" data-site="phone"></a></li>
 						<li>${icon('mail')}<a data-link="mail" href="#" data-site="email"></a></li>
-						<li>${icon('pin')}<a href="location.html">Location &amp; directions</a></li>
+						<li>${icon('pin')}<a data-link="map" href="https://maps.app.goo.gl/FwcRSK4erEfD1KUC9">Find us on Google Maps</a></li>
+						<li>${icon('navigation')}<a href="location.html">Location &amp; directions</a></li>
 					</ul>
 					<h4 style="margin-top:26px">Construction updates</h4>
 					<form class="newsletter" novalidate><label class="sr-only" for="nl-email">Email address</label><input id="nl-email" type="email" placeholder="Your email" required><button class="btn" type="submit" aria-label="Subscribe">${icon('arrow-right')}</button></form>
@@ -179,8 +177,9 @@ const footer = `<footer class="footer">
 			</div>
 			<p class="footer-note">The resort is under construction. Images show architects' renders (banquet interiors by The Design Nest) and artist's impressions, unless marked as site photographs. Finished spaces may differ.</p>
 			<div class="footer-bottom">
-				<span>&copy; <span data-year></span> German Resort, Ranchi. All rights reserved.</span>
+				<span>&copy; <span data-year></span> German Resorts, Ranchi. All rights reserved.</span>
 				<nav aria-label="Legal"><a href="faqs.html">FAQs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cancellation.html">Cancellation &amp; refunds</a><a href="sitemap.html">Sitemap</a></nav>
+				<span class="made-by">Designed by <a href="https://www.creativebit.in" target="_blank" rel="noopener">CreativeBit</a></span>
 			</div>
 		</div>
 	</footer>`;
@@ -195,7 +194,7 @@ const globals = `<a class="fab-whatsapp" data-link="wa" href="#" aria-label="Cha
 	</nav>
 	<div class="modal" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
 		<div class="modal-box">
-			<div class="modal-side"><img src="assets/images/renders/banquet-building-night.jpg" alt="" loading="lazy"><h3>We reply within one working day</h3><p>If you would rather talk, call or message us on WhatsApp.</p></div>
+			<div class="modal-side"><img src="assets/images/renders/banquet-building-night.jpg" alt="" loading="lazy"><h3>We reply within one working day</h3><p>Fill this in and it opens in WhatsApp, ready to send. If you would rather talk, call us.</p></div>
 			<div class="modal-main">
 				<button class="modal-close" type="button" aria-label="Close enquiry form">${icon('close')}</button>
 				<h2 id="modal-title">How can we help?</h2>
@@ -206,7 +205,7 @@ const globals = `<a class="fab-whatsapp" data-link="wa" href="#" aria-label="Cha
 					<div class="field"><label for="q-date">Preferred date <span class="hint">(optional)</span></label><input id="q-date" name="date" type="date"></div>
 					<div class="field"><label for="q-msg">Message <span class="hint">(optional)</span></label><textarea id="q-msg" name="message" rows="3" style="min-height:90px"></textarea></div>
 					<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
-					<button class="btn btn-block" type="submit">Send enquiry ${icon('arrow-right')}</button>
+					<button class="btn btn-block" type="submit">Send on WhatsApp ${icon('whatsapp')}</button>
 					<p class="form-status" role="status"></p>
 				</form>
 			</div>
@@ -248,7 +247,7 @@ function layout(page, body) {
 	<meta name="theme-color" content="#0e4a4a">
 	${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 	<meta property="og:type" content="website">
-	<meta property="og:site_name" content="German Resort, Ranchi">
+	<meta property="og:site_name" content="German Resorts, Ranchi">
 	<meta property="og:title" content="${page.title}">
 	<meta property="og:description" content="${page.desc}">
 	<meta property="og:image" content="${ogImg}">
@@ -258,7 +257,7 @@ function layout(page, body) {
 	<link rel="apple-touch-icon" href="assets/logo/emblem.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Marcellus&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/styles.css">
 	<!-- Analytics: paste Google Analytics 4 and Meta Pixel snippets here once the client shares access (form item 50). -->${schema}
 </head>
@@ -296,6 +295,8 @@ for (const name of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
 	// section for the fir sprig and timber pattern, or "emblem" to a centred eyebrow.
 	body = body.replace(/(<section class="section tint has-art"[^>]*>)/g, `$1\n\t\t\t<span class="tint-art" aria-hidden="true">${art.sprig}</span>`);
 	body = body.replace(/<p class="eyebrow center emblem">/g, `<div class="eyebrow-art">${art.emblem}</div><p class="eyebrow center">`);
-	writeFileSync(join(OUT, name), layout(page, body));
+	// Every enquiry form is delivered through WhatsApp, so each one says so beside its button.
+	const html = layout(page, body).replaceAll('<p class="form-status" role="status"></p>', '<p class="form-note">Your details open in WhatsApp. Press send there and they reach our team.</p>');
+	writeFileSync(join(OUT, name), html);
 	console.log('built', name);
 }
