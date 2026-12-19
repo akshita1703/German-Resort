@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { art } from "./art.mjs";
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -84,11 +85,11 @@ const navTree = [
 	{ key: 'about', label: 'About', href: 'about.html' },
 	{ key: 'stay', label: 'Stay', children: [
 		{ href: 'stay.html', label: 'Stay overview', sub: 'Rooms and villas at a glance' },
-		{ href: 'stay.html#rooms', label: 'Rooms', sub: 'Spacious, city-beating rooms' },
-		{ href: 'stay.html#villas', label: 'Private Pool Villas', sub: 'Phuket and Bali, closer to home' }
+		{ href: 'stay.html#rooms', label: 'Rooms', sub: 'Guest rooms in the main building' },
+		{ href: 'stay.html#villas', label: 'Private Pool Villas', sub: 'Villas with a pool of their own' }
 	] },
 	{ key: 'weddings', label: 'Weddings', children: [
-		{ href: 'weddings.html', label: 'Weddings overview', sub: 'One address for every function' },
+		{ href: 'weddings.html', label: 'Weddings overview', sub: 'Venues, plan and packages' },
 		{ href: 'weddings.html#venues', label: 'Venues', sub: 'Banquets, lawn, mandap, Mehendi-Haldi' },
 		{ href: 'weddings.html#packages', label: 'Wedding packages', sub: 'Stay, food and décor tiers' },
 		{ href: 'weddings.html#plan', label: 'Plan your wedding', sub: 'Share your date and guest count' }
@@ -119,12 +120,12 @@ function header(page) {
 		return `<div class="nav-item${active}"><button class="nav-link" type="button" aria-expanded="false">${item.label} ${icon('chevron-down')}</button><div class="dropdown">${links}</div></div>`;
 	}).join('\n\t\t\t\t');
 	return `<a class="skip-link" href="#main">Skip to content</a>
-	<div class="announce"><span class="dot" aria-hidden="true"></span>Pre-launch: wedding dates for the opening season are now open for enquiry. <a href="offers.html#early-bird">Block your date early</a></div>
+	<div class="announce">Wedding dates for the opening season are open for enquiry. <a href="offers.html#early-bird">Request a date</a></div>
 	<header class="header${page.solid ? ' always-solid' : ''}">
 		<div class="wrap header-inner">
 			<a class="brand" href="index.html" aria-label="German Resort, Ranchi: home">
 				<span class="brand-mark has-logo" aria-hidden="true"><img class="brand-logo logo-on-dark" src="assets/logo/emblem-white.png" alt="" width="346" height="313"><img class="brand-logo logo-on-light" src="assets/logo/emblem.png" alt="" width="346" height="313"></span>
-				<span class="brand-name">German Resort<small>Ranchi · Jharkhand</small></span>
+				<span class="brand-name">German Resort<small>Ranchi, Jharkhand</small></span>
 			</a>
 			<button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span></button>
 			<nav class="nav" id="primary-nav" aria-label="Main">
@@ -140,7 +141,7 @@ const footer = `<footer class="footer">
 			<div class="footer-top">
 				<div>
 					<a class="brand" href="index.html" aria-label="German Resort home"><img class="footer-logo" src="assets/logo/logo-white.png" alt="German Resorts: Inspired by Nature" width="589" height="496" loading="lazy"></a>
-					<p>Jharkhand's grand destination resort for weddings and vacations. Opening soon in Ranchi.</p>
+					<p>A destination resort for weddings and holidays, opening soon in Ranchi, Jharkhand.</p>
 					<div class="socials">
 						<a data-link="instagram" href="#" aria-label="Instagram">${icon('instagram')}</a>
 						<a data-link="facebook" href="#" aria-label="Facebook">${icon('facebook')}</a>
@@ -182,6 +183,7 @@ const footer = `<footer class="footer">
 					<p class="newsletter-msg" aria-live="polite"></p>
 				</div>
 			</div>
+			<p class="footer-note">The resort is under construction. Images show architects' renders (banquet interiors by The Design Nest) and artist's impressions, unless marked as site photographs. Finished spaces may differ.</p>
 			<div class="footer-bottom">
 				<span>&copy; <span data-year></span> German Resort, Ranchi. All rights reserved.</span>
 				<nav aria-label="Legal"><a href="faqs.html">FAQs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cancellation.html">Cancellation &amp; refunds</a><a href="sitemap.html">Sitemap</a></nav>
@@ -190,19 +192,18 @@ const footer = `<footer class="footer">
 	</footer>`;
 
 const globals = `<a class="fab-whatsapp" data-link="wa" href="#" aria-label="Chat on WhatsApp">${icon('whatsapp')}<span class="bubble">Chat with us on WhatsApp</span></a>
-	<button class="enquire-tab" type="button" data-enquire>${icon('sparkle')} Enquire now</button>
+	<button class="enquire-tab" type="button" data-enquire>Enquire now</button>
 	<button class="back-top" type="button" aria-label="Back to top">${icon('arrow-up')}</button>
 	<nav class="mobile-bar" aria-label="Quick contact">
 		<a data-link="tel" href="#">${icon('phone')}Call</a>
 		<a class="wa" data-link="wa" href="#">${icon('whatsapp')}WhatsApp</a>
-		<button type="button" data-enquire>${icon('sparkle')}Enquire now</button>
+		<button type="button" data-enquire>${icon('mail')}Enquire now</button>
 	</nav>
 	<div class="modal" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
 		<div class="modal-box">
-			<div class="modal-side"><img src="assets/images/renders/banquet-building-night.jpg" alt="" loading="lazy"><h3>Celebrate, stay &amp; unwind</h3><p>Our team replies within one working day. Prefer to talk? Call or WhatsApp us.</p></div>
+			<div class="modal-side"><img src="assets/images/renders/banquet-building-night.jpg" alt="" loading="lazy"><h3>We reply within one working day</h3><p>If you would rather talk, call or message us on WhatsApp.</p></div>
 			<div class="modal-main">
 				<button class="modal-close" type="button" aria-label="Close enquiry form">${icon('close')}</button>
-				<p class="eyebrow">Quick enquiry</p>
 				<h2 id="modal-title">How can we help?</h2>
 				<form class="form js-form" data-form="quick">
 					<div class="field"><label for="q-name">Full name <span class="req">*</span></label><input id="q-name" name="name" autocomplete="name" required><span class="error">Please tell us your name.</span></div>
@@ -230,10 +231,9 @@ function pageHero(h, crumb) {
 	if (!h) return '';
 	const crumbs = crumb ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>${crumb.parent ? `<a href="${crumb.parent[1]}">${crumb.parent[0]}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${crumb.label}</span></nav>` : '';
 	return `<section class="page-hero${h.compact ? ' compact' : ''}">
-			<img src="assets/images/${h.img}" alt="${h.alt || ''}" fetchpriority="high">
+			<img src="assets/images/${h.img}" alt="${h.alt || ''}" fetchpriority="high"${h.pos ? ` style="--pos:${h.pos}"` : ''}>
 			<div class="wrap">
 				${crumbs}
-				<p class="eyebrow">${h.eyebrow}</p>
 				<h1>${h.h1}</h1>
 				${h.text ? `<p>${h.text}</p>` : ''}
 			</div>
@@ -251,7 +251,7 @@ function layout(page, body) {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${page.title}</title>
 	<meta name="description" content="${page.desc}">
-	<meta name="theme-color" content="#0e4a4a">
+	<meta name="theme-color" content="#12342a">
 	${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="German Resort, Ranchi">
@@ -264,7 +264,7 @@ function layout(page, body) {
 	<link rel="apple-touch-icon" href="assets/logo/emblem.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/styles.css">
 	<!-- Analytics: paste Google Analytics 4 and Meta Pixel snippets here once the client shares access (form item 50). -->${schema}
 </head>
@@ -293,6 +293,14 @@ for (const name of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
 		if (!icons[n]) throw new Error(`Unknown icon ${n} in ${name}`);
 		return icon(n);
 	});
+	body = body.replace(/\{\{art:([\w-]+)\}\}/g, (_, n) => {
+		if (!art[n]) throw new Error(`Unknown art ${n} in ${name}`);
+		return art[n];
+	});
+	// Artwork is opt-in so it stays in a few chosen sections: add "has-art" to a tinted
+	// section for the fir sprig and timber pattern, or "emblem" to a centred eyebrow.
+	body = body.replace(/(<section class="section tint has-art"[^>]*>)/g, `$1\n\t\t\t<span class="tint-art" aria-hidden="true">${art.sprig}</span>`);
+	body = body.replace(/<p class="eyebrow center emblem">/g, `<div class="eyebrow-art">${art.emblem}</div><p class="eyebrow center">`);
 	writeFileSync(join(OUT, name), layout(page, body));
 	console.log('built', name);
 }

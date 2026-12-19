@@ -155,11 +155,31 @@ $$('[role="tablist"]').forEach((list) => {
 	});
 });
 
+/* ---------- Spaces list: hovering or focusing a row shows its photograph ---------- */
+$$('[data-spaces]').forEach((box) => {
+	const pics = $$('.spaces-pics img', box);
+	const rows = $$('.space', box);
+	const show = (i) => {
+		pics.forEach((p, n) => p.classList.toggle('active', n === i));
+		rows.forEach((r, n) => r.classList.toggle('active', n === i));
+	};
+	rows.forEach((row, i) => {
+		row.addEventListener('mouseenter', () => show(i));
+		row.addEventListener('focus', () => show(i));
+	});
+	// Hidden photographs are lazy; fetch them once the section is near so the swap is instant.
+	new IntersectionObserver((entries, obs) => {
+		if (!entries[0].isIntersecting) return;
+		pics.forEach((p) => { p.loading = 'eager'; });
+		obs.disconnect();
+	}, { rootMargin: '400px' }).observe(box);
+});
+
 /* ---------- Horizontal sliders ---------- */
 $$('[data-slider]').forEach((slider) => {
 	const track = $('.slider-track', slider);
 	const bar = $('.slider-progress span', slider);
-	const step = () => track.firstElementChild.getBoundingClientRect().width + 24;
+	const step = () => track.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
 	$('[data-prev]', slider)?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
 	$('[data-next]', slider)?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
 	const update = () => {
@@ -632,3 +652,50 @@ if (thanks) {
 	const wa = $('[data-thanks-wa]');
 	if (wa) wa.href = waLink(`Hello ${SITE.name}, I just sent a ${labels[type] || 'enquiry'} from your website.\n\n${lines.join('\n')}`);
 }
+
+/* ---------- Artwork: draw-in emblems, image-grid fades, parallax ---------- */
+(() => {
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const once = (cls, opts) => new IntersectionObserver((entries, obs) => {
+		entries.forEach((e) => {
+			if (!e.isIntersecting) return;
+			e.target.classList.add(cls);
+			obs.unobserve(e.target);
+		});
+	}, opts);
+	const drawObs = once('in', { threshold: 0.4 });
+	$$('.art-divider, .art-emblem').forEach((el) => drawObs.observe(el));
+	if (reduce) return;
+
+	// Image grids: each photo fades up as it scrolls in, a beat after its neighbour.
+	const fadeObs = once('in', { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+	const grids = '.preview-strip, .masonry, .site-photos, .venue-media, .interiors';
+	$$(grids).forEach((grid) => {
+		grid.classList.remove('reveal');
+		grid.classList.add('in');
+		const cols = grid.matches('.masonry') ? 3 : grid.children.length;
+		[...grid.children].forEach((item, i) => {
+			item.classList.add('fade');
+			item.style.setProperty('--delay', `${(i % cols) * 0.12}s`);
+			fadeObs.observe(item);
+		});
+	});
+
+	const layers = $$('[data-parallax]');
+	if (!layers.length) return;
+	let ticking = false;
+	const update = () => {
+		const vh = window.innerHeight;
+		layers.forEach((img) => {
+			const box = img.parentElement.getBoundingClientRect();
+			if (box.bottom < 0 || box.top > vh) return;
+			const progress = (box.top + box.height / 2 - vh / 2) / vh;
+			img.style.setProperty('--py', `${(progress * -70).toFixed(1)}px`);
+		});
+		ticking = false;
+	};
+	window.addEventListener('scroll', () => {
+		if (!ticking) { ticking = true; requestAnimationFrame(update); }
+	}, { passive: true });
+	update();
+})();
